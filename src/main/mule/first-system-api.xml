@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="497d6381-a563-4b7f-9629-89320ae97068" >
+		<http:listener-connection host="0.0.0.0" port="${http.port}" />
+	</http:listener-config>
+	<configuration-properties doc:name="Configuration properties" doc:id="8a2fcb9a-7664-4941-a33b-6f0f84872e20" file="config.yaml" />
+	<flow name="first-system-apiFlow" doc:id="ba251e5f-68ac-4c95-9991-6d975ad947e6" >
+		<http:listener doc:name="Listener" doc:id="94f8a35c-da9a-4196-aee5-034d41651268" config-ref="HTTP_Listener_config" path="/firstapi"/>
+		<logger level="INFO" doc:name="initial-logger" doc:id="f3aa5fc7-a25f-4874-a416-1a9a8d7d44d4" message="----------------request received --------------------"/>
+		<ee:transform doc:name="Transform Message" doc:id="bb2f4d56-5afd-4309-ab23-275d34baa704" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message" : "first API is deployed successfully",
+	"status"  : "success"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="response-logger" doc:id="1dfa8373-eb9e-4804-9989-1ab18a61caf5" message="------------------response received--------------"/>
+	</flow>
+</mule>
